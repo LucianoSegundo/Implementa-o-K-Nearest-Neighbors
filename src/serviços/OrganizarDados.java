@@ -73,11 +73,15 @@ public class OrganizarDados {
 
 		int total = lirio.size();
 		int quantidade = (total * porcentagem) / 100;
+		int terco = quantidade / 3;
 
 		List<Lirios> teste = new ArrayList<>();
 
-		Random random = new Random();
+		List<Lirios> vi = new ArrayList<>();
+		List<Lirios> ve = new ArrayList<>();
+		List<Lirios> se = new ArrayList<>();
 
+		Random random = new Random();
 		for (int i = 0; i < quantidade; i++) {
 
 			int numero = random.nextInt(total);
@@ -86,9 +90,29 @@ public class OrganizarDados {
 
 			Lirios li = lirio.get(numero);
 
-			teste.add(li);
+			if (li.getCalsse().equals("Iris-virginica") && vi.size() < terco) {
 
-			lirio.remove(numero);
+				vi.add(li);
+				lirio.remove(numero);
+			}
+			else if (li.getCalsse().equals("Iris-versicolor") && ve.size() < terco) {
+
+				ve.add(li);
+				lirio.remove(numero);
+			}
+			else if (li.getCalsse().equals("Iris-setosa") && se.size() < terco) {
+
+				se.add(li);
+				lirio.remove(numero);
+			} else i--;	
+			
+			if(vi.size() == terco && ve.size() == terco && se.size() == terco) {
+				teste.addAll(se);
+				teste.addAll(vi);
+				teste.addAll(ve);
+				break;
+			}
+
 		}
 
 		return new gruposLirios(teste, lirio);

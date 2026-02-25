@@ -14,6 +14,14 @@ public class Knn {
 
 	public Knn(int poncentagem) {
 
+		if(poncentagem > 80) {
+			 poncentagem = 80;
+			System.out.println("A porcentagem da base de teste não pode ser superior a 80% O valor será ajustado para a execução");
+		}
+		else if(poncentagem < 10) {
+			 poncentagem = 10;
+			System.out.println("A porcentagem da base de teste não pode ser inferior a 10% O valor será ajustado para a execução");
+		}
 		this.grupo = new OrganizarDados().RetornarDados(poncentagem);
 	}
 
@@ -23,26 +31,27 @@ public class Knn {
 
 	}
 
-	public void testar(Lirios vitima, int tipo) {
+	public String testar(Lirios vitima, int tipo, int k) {
 
-		System.out.println("Total de 150 especimes, foram usadas no treinamento: " + grupo.treino.size());
-		System.out.println("Reservados para teste foram: " + grupo.teste.size());
-		System.out.println();
-
-		System.out.println(" O classificação esperada para a vitima é: " + vitima.getCalsse());
-		System.out.println();
-		List<EntidadeProximidade> resultado = gerarTabela(vitima, 2);
-
-		System.out.println(" O classificação Obtida para vitima foi: " + resultado.get(0).calsse());
-		System.out.println();
-		System.out.println("classificação final");
-		System.out.println();
-
-		for (int i = 0; i < resultado.size(); i++) {
-			System.out.println("Posicao: " + i + " ; Proximidade: " + resultado.get(i).proximidade() + " ; Classe :"
-					+ resultado.get(i).calsse());
+		if(k< 1) {
+			System.out.println("Valor minimo do K deve ser 1, valor fornecido foi substituido");
 		}
+		List<EntidadeProximidade> resultado = gerarTabela(vitima, tipo);
 
+		int virginica =0;
+		int versicolor =0;
+		int setosa =0;
+		
+		for (int i = 0; i < k; i++) {
+			if (resultado.get(i).calsse().equals("Iris-virginica"))virginica++;
+			else if (resultado.get(i).calsse().equals("Iris-versicolor"))versicolor++;
+			else if (resultado.get(i).calsse().equals("Iris-setosa"))setosa++;
+		}
+		
+		if(virginica > setosa && virginica > versicolor) return "Iris-virginica";
+		else if( setosa > virginica && setosa > versicolor) return "Iris-setosa";
+		else if( versicolor > virginica && versicolor > setosa) return "Iris-versicolor";
+		else return "erro";
 	}
 
 	private List<EntidadeProximidade> gerarTabela(Lirios novo, int tipo) {
